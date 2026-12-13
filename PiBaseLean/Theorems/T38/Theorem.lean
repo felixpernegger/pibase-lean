@@ -49,7 +49,7 @@ instance instPrepathConnectedSpaceOfUltraconnectedSpace {X : Type u}
           rw [tmp]
           simpa
         simp only [hi, ↓reduceIte, hi', sy, false_iff]
-        contrapose! hi
+        contrapose hi
         exact lt_of_le_of_ne hi hi'
       rw [this]
       exact isClosed_Icc

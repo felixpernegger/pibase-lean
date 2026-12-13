@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Rel
+public import Mathlib.Basic.Rel
 public import Mathlib.Topology.Constructions.SumProd
 
 @[expose] public section

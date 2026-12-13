@@ -31,7 +31,7 @@ theorem totallyPathDisconnectedSpace_iff_joined :
           obtain ⟨x, xl, lx⟩ := x
           obtain ⟨r, rl, lr⟩ := r
           simp only [mem_Icc]
-          exact ⟨mul_nonneg xl rl, mul_le_one₀ lx rl lr⟩
+          exact ⟨mul_nonneg xl rl, (mul_le_of_le_one_left rl lx).trans lr⟩
     }
     exact ⟨g, by simp [g], by simp [g]⟩
   exact Nonempty.elim this fun a ↦ h (id (Joined.symm this))

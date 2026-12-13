@@ -9,10 +9,12 @@ relaxedAutoImplicit = false
 weak.linter.mathlibStandardSet = true
 linter.style.header = false
 maxSynthPendingDepth = 3
+# Set-theoretic axioms such as `[ContinuumHypothesis]` are deliberately local hypotheses.
+weak.linter.concreteInstances = false
 
 [[require]]
 name = "mathlib"
-rev = "v4.35.0"
+rev = "v4.36.0"
 scope = "leanprover-community"
 
 [[lean_lib]]

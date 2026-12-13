@@ -14,7 +14,7 @@ variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 theorem isInjPathConnectedSpace_of_injective_image {f : X → Y} (fc : Continuous f)
     {s : Set X} (fs : InjOn f s) (hs : IsInjPathConnected s) : IsInjPathConnected (f '' s) := by
   intro x y xy ⟨a, as, ax⟩ ⟨c, cs, cy⟩
-  obtain ⟨p, pi, ps⟩ := hs (by contrapose! xy; rw [← ax, ← cy, xy]) as cs
+  obtain ⟨p, pi, ps⟩ := hs (by contrapose xy; rw [← ax, ← cy, xy]) as cs
   refine ⟨⟨⟨f ∘ p.toFun, fc.comp p.continuous⟩,
     by simp [p.source, ax], by simp [p.target, cy]⟩, ?_, ?_⟩
   · exact fun x y xy ↦ pi <| fs (ps ⟨x, Eq.refl (p x)⟩) (ps ⟨y, Eq.refl (p y)⟩) xy
@@ -54,7 +54,7 @@ theorem isInjPathConnected_iff_injPathConnectedSpace (s : Set X) :
     intro x y xy
     simp only [Subtype.mk.injEq] at xy
     exact pi xy
-  · have : s = Subtype.val (p := s) '' univ := by
+  · have : s = Subtype.val (p := (· ∈ s)) '' univ := by
       rw [image_univ]
       ext x
       simp only [mem_range]
@@ -64,7 +64,7 @@ theorem isInjPathConnected_iff_injPathConnectedSpace (s : Set X) :
         rw [← hy]
         simp
     rw [this]
-    let : TopologicalSpace (Subtype s) := by apply instTopologicalSpaceSubtype
+    let : TopologicalSpace ↥s := by apply instTopologicalSpaceSubtype
     apply isInjPathConnectedSpace_of_injective_image
     · exact continuous_subtype_val
     · exact injOn_subtype_val

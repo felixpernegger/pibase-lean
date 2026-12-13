@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Data.Setoid.Partition
+public import Mathlib.Order.Setoid.Partition
 public import PiBaseLean.AdditionalDefs.Meta
 
 @[expose] public section

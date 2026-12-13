@@ -13,7 +13,7 @@ theorem WellDefined.zeroDimensionalSpace : WellDefined ZeroDimensionalSpace :=
   fun {_ _} _ _ hXY h => by
     let φ := hXY.some
     rcases h.zero_dimensional with ⟨B, Bβ, Bc⟩
-    refine ⟨Set.image φ '' B, Bβ.isQuotientMap φ.isQuotientMap φ.isOpenMap, ?_⟩
+    refine ⟨Set.image φ '' B, φ.isOpenQuotientMap.isTopologicalBasis Bβ, ?_⟩
     rintro _ ⟨s, sB, rfl⟩
     have hc : IsClopen s := Bc s sB
     -- IsClopen = IsClosed ∧ IsOpen, so order is ⟨closed, open⟩

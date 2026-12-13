@@ -60,14 +60,14 @@ instance instHasGδSingletonsOfLocallyCountableSpaceOfT1Space {X : Type u}
           exact ⟨p, ps, px.symm, rfl⟩
         · simp only [mem_inter_iff, not_and]
           intro _
-          contrapose! zs
+          contrapose zs
           exact interior_subset zs
       refine ⟨(t1Space_iff_exists_open.mp h' hz.symm).choose ∩ (interior s), ?_, ?_⟩
       · simp only [ne_eq, exists_prop, mem_ofPred_eq, T]
         exact ⟨z, zs, hz.symm, rfl⟩
       · simp only [mem_inter_iff, not_and]
         intro h
-        contrapose! h
+        contrapose h
         exact (t1Space_iff_exists_open.mp h' hz.symm).choose_spec.2.2
 
 end PiBase

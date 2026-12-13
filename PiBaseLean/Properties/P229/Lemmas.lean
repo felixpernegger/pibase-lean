@@ -22,8 +22,8 @@ private theorem hasTrivialFundGroupImageAt_iff {f : C(A, B)} {a : A} :
 /-- Functoriality of `FundamentalGroup.map`, stated on elements. -/
 private theorem fundGroup_map_comp (f : C(A, B)) (g : C(B, Z)) (a : A) (p : FundamentalGroup A a) :
     FundamentalGroup.map (g.comp f) a p =
-      FundamentalGroup.map g (f a) (FundamentalGroup.map f a p) :=
-  Path.Homotopic.Quotient.map_comp
+      FundamentalGroup.map g (f a) (FundamentalGroup.map f a p) := by
+  ext; simp [Path.Homotopic.Quotient.map_comp]
 
 /-- A map factoring through `f` has trivial fundamental group image whenever `f` does. -/
 private theorem hasTrivialFundGroupImageAt_comp (e : C(A, B)) (f : C(B, Z)) (g : C(Z, W)) (a : A)

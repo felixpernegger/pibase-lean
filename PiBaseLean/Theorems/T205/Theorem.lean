@@ -22,7 +22,7 @@ instance instPseudoradialSpaceOfRadialSpace {X : Type u}
     contrapose! hs
     have : (closure s \ s).Nonempty := by
       apply nonempty_of_ssubset <| Set.ssubset_iff_subset_ne.mpr ⟨subset_closure, ?_⟩
-      contrapose! hs
+      contrapose hs
       exact closure_eq_iff_isClosed.mp <| Eq.symm hs
     obtain ⟨r, rc, rs⟩ := this
     exact ⟨r, h.ex_seq s r rc, rs⟩

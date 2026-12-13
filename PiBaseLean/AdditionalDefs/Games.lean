@@ -313,25 +313,25 @@ section FamilyTransport
 
 variable {V : Type u} {W : Type v} (e : V ≃ W)
 
-theorem familyEquiv_apply (S : Set V) : Equiv.Set.congr e S = e '' S := rfl
+theorem familyEquiv_apply (S : Set V) : Equiv.setCongr e S = e '' S := rfl
 
-theorem familyEquiv_symm_apply (T : Set W) : (Equiv.Set.congr e).symm T = e.symm '' T := rfl
+theorem familyEquiv_symm_apply (T : Set W) : (Equiv.setCongr e).symm T = e.symm '' T := rfl
 
 @[simp]
-theorem familyEquiv_empty : Equiv.Set.congr e ∅ = (∅ : Set W) := image_empty _
+theorem familyEquiv_empty : Equiv.setCongr e ∅ = (∅ : Set W) := image_empty _
 
-theorem familyEquiv_mem_iff {S : Set V} {a : V} : e a ∈ Equiv.Set.congr e S ↔ a ∈ S := by
+theorem familyEquiv_mem_iff {S : Set V} {a : V} : e a ∈ Equiv.setCongr e S ↔ a ∈ S := by
   rw [familyEquiv_apply]
   exact e.injective.mem_set_image
 
-theorem familyEquiv_singleton (a : V) : Equiv.Set.congr e {a} = {e a} := image_singleton
+theorem familyEquiv_singleton (a : V) : Equiv.setCongr e {a} = {e a} := image_singleton
 
 theorem familyEquiv_iUnion (s : ℕ → Set V) :
-    Equiv.Set.congr e (⋃ n, s n) = ⋃ n, Equiv.Set.congr e (s n) := by
+    Equiv.setCongr e (⋃ n, s n) = ⋃ n, Equiv.setCongr e (s n) := by
   simp only [familyEquiv_apply, image_iUnion]
 
 @[simp]
-theorem familyEquiv_finite (S : Set V) : (Equiv.Set.congr e S).Finite ↔ S.Finite := by
+theorem familyEquiv_finite (S : Set V) : (Equiv.setCongr e S).Finite ↔ S.Finite := by
   rw [familyEquiv_apply]
   refine ⟨fun h ↦ ?_, fun h ↦ h.image _⟩
   have := h.image e.symm
@@ -339,17 +339,17 @@ theorem familyEquiv_finite (S : Set V) : (Equiv.Set.congr e S).Finite ↔ S.Fini
 
 @[simp]
 theorem familyEquiv_subset (S T : Set V) :
-    Equiv.Set.congr e S ⊆ Equiv.Set.congr e T ↔ S ⊆ T := by
+    Equiv.setCongr e S ⊆ Equiv.setCongr e T ↔ S ⊆ T := by
   rw [familyEquiv_apply, familyEquiv_apply]
   exact image_subset_image_iff e.injective
 
 theorem familyEquiv_exists_singleton (S T : Set V) :
-    (∃ a, Equiv.Set.congr e S = {a} ∧ a ∈ Equiv.Set.congr e T) ↔
+    (∃ a, Equiv.setCongr e S = {a} ∧ a ∈ Equiv.setCongr e T) ↔
       (∃ a, S = {a} ∧ a ∈ T) := by
   constructor
   · rintro ⟨a, hS, ha⟩
     refine ⟨e.symm a, ?_, ?_⟩
-    · have : (Equiv.Set.congr e).symm (Equiv.Set.congr e S) = (Equiv.Set.congr e).symm {a} :=
+    · have : (Equiv.setCongr e).symm (Equiv.setCongr e S) = (Equiv.setCongr e).symm {a} :=
         congrArg _ hS
       rwa [Equiv.symm_apply_apply, familyEquiv_symm_apply, image_singleton] at this
     · rw [← familyEquiv_mem_iff e, Equiv.apply_symm_apply]
@@ -370,41 +370,41 @@ def gFinAllowed {V : Type*} (A : Set (Set V)) : AllowedMoves (Set V) :=
 variable {A : Set (Set V)} {A' : Set (Set W)}
 
 private theorem familyEquiv_getLastD (l : List (Set V)) :
-    (l.map (Equiv.Set.congr e)).getLastD ∅ = Equiv.Set.congr e (l.getLastD ∅) := by
+    (l.map (Equiv.setCongr e)).getLastD ∅ = Equiv.setCongr e (l.getLastD ∅) := by
   rw [← familyEquiv_empty e, List.getLastD_map]
 
 private theorem familyEquiv_getLastD_dropLast (l : List (Set V)) :
-    (l.map (Equiv.Set.congr e)).dropLast.getLastD ∅
-      = Equiv.Set.congr e (l.dropLast.getLastD ∅) := by
+    (l.map (Equiv.setCongr e)).dropLast.getLastD ∅
+      = Equiv.setCongr e (l.dropLast.getLastD ∅) := by
   rw [← List.map_dropLast, familyEquiv_getLastD]
 
-theorem g1Allowed_iff (hA : ∀ S : Set V, Equiv.Set.congr e S ∈ A' ↔ S ∈ A) (l : List (Set V)) :
-    g1Allowed A l ↔ g1Allowed A' (l.map (Equiv.Set.congr e)) := by
+theorem g1Allowed_iff (hA : ∀ S : Set V, Equiv.setCongr e S ∈ A' ↔ S ∈ A) (l : List (Set V)) :
+    g1Allowed A l ↔ g1Allowed A' (l.map (Equiv.setCongr e)) := by
   simp only [g1Allowed, familyEquiv_getLastD e, familyEquiv_getLastD_dropLast e, List.length_map,
     ne_eq, List.map_eq_nil_iff, hA, familyEquiv_exists_singleton e]
 
-theorem gFinAllowed_iff (hA : ∀ S : Set V, Equiv.Set.congr e S ∈ A' ↔ S ∈ A)
+theorem gFinAllowed_iff (hA : ∀ S : Set V, Equiv.setCongr e S ∈ A' ↔ S ∈ A)
     (l : List (Set V)) :
-    gFinAllowed A l ↔ gFinAllowed A' (l.map (Equiv.Set.congr e)) := by
+    gFinAllowed A l ↔ gFinAllowed A' (l.map (Equiv.setCongr e)) := by
   simp only [gFinAllowed, familyEquiv_getLastD e, familyEquiv_getLastD_dropLast e,
     List.length_map, ne_eq, List.map_eq_nil_iff, hA, familyEquiv_finite, familyEquiv_subset]
 
 variable {B : Set (Set V)} {B' : Set (Set W)}
 
-theorem selectionPayoff_iff (hB : ∀ S : Set V, Equiv.Set.congr e S ∈ B' ↔ S ∈ B)
+theorem selectionPayoff_iff (hB : ∀ S : Set V, Equiv.setCongr e S ∈ B' ↔ S ∈ B)
     (b : ℕ → Set V) :
-    ((⋃ n, b (2 * n + 1)) ∉ B) ↔ ((⋃ n, Equiv.Set.congr e (b (2 * n + 1))) ∉ B') := by
+    ((⋃ n, b (2 * n + 1)) ∉ B) ↔ ((⋃ n, Equiv.setCongr e (b (2 * n + 1))) ∉ B') := by
   rw [← familyEquiv_iUnion, hB]
 
-theorem g1Game_isPayoff_iff (hA : ∀ S : Set V, Equiv.Set.congr e S ∈ A' ↔ S ∈ A)
-    (hB : ∀ S : Set V, Equiv.Set.congr e S ∈ B' ↔ S ∈ B) (b : ℕ → Set V) :
-    (g1Game A B).IsPayoff b ↔ (g1Game A' B').IsPayoff fun n ↦ Equiv.Set.congr e (b n) :=
-  isPayoff_ofAllowed_iff (Equiv.Set.congr e) (g1Allowed_iff e hA) b (selectionPayoff_iff e hB b)
+theorem g1Game_isPayoff_iff (hA : ∀ S : Set V, Equiv.setCongr e S ∈ A' ↔ S ∈ A)
+    (hB : ∀ S : Set V, Equiv.setCongr e S ∈ B' ↔ S ∈ B) (b : ℕ → Set V) :
+    (g1Game A B).IsPayoff b ↔ (g1Game A' B').IsPayoff fun n ↦ Equiv.setCongr e (b n) :=
+  isPayoff_ofAllowed_iff (Equiv.setCongr e) (g1Allowed_iff e hA) b (selectionPayoff_iff e hB b)
 
-theorem gFinGame_isPayoff_iff (hA : ∀ S : Set V, Equiv.Set.congr e S ∈ A' ↔ S ∈ A)
-    (hB : ∀ S : Set V, Equiv.Set.congr e S ∈ B' ↔ S ∈ B) (b : ℕ → Set V) :
-    (gFinGame A B).IsPayoff b ↔ (gFinGame A' B').IsPayoff fun n ↦ Equiv.Set.congr e (b n) :=
-  isPayoff_ofAllowed_iff (Equiv.Set.congr e) (gFinAllowed_iff e hA) b (selectionPayoff_iff e hB b)
+theorem gFinGame_isPayoff_iff (hA : ∀ S : Set V, Equiv.setCongr e S ∈ A' ↔ S ∈ A)
+    (hB : ∀ S : Set V, Equiv.setCongr e S ∈ B' ↔ S ∈ B) (b : ℕ → Set V) :
+    (gFinGame A B).IsPayoff b ↔ (gFinGame A' B').IsPayoff fun n ↦ Equiv.setCongr e (b n) :=
+  isPayoff_ofAllowed_iff (Equiv.setCongr e) (gFinAllowed_iff e hA) b (selectionPayoff_iff e hB b)
 
 end FamilyTransport
 
@@ -426,7 +426,7 @@ theorem preimageSetEquiv_apply (φ : X ≃ₜ Y) (t : Set Y) : preimageSetEquiv 
 
 /-- Taking preimages under a homeomorphism is a bijection between families of subsets. -/
 def preimageFamilyEquiv (φ : X ≃ₜ Y) : Set (Set Y) ≃ Set (Set X) :=
-  Equiv.Set.congr (preimageSetEquiv φ)
+  Equiv.setCongr (preimageSetEquiv φ)
 
 theorem preimageFamilyEquiv_apply (φ : X ≃ₜ Y) (S : Set (Set Y)) :
     preimageFamilyEquiv φ S = (preimageSetEquiv φ) '' S := rfl
@@ -474,7 +474,7 @@ theorem preimageFamilyEquiv_mem_openCovers (φ : X ≃ₜ Y) (S : Set (Set Y)) :
     exact φ.isOpen_preimage.mpr (h t ht)
 
 theorem preimageFamilyEquiv_eq (φ : X ≃ₜ Y) :
-    preimageFamilyEquiv φ = Equiv.Set.congr (preimageSetEquiv φ) := rfl
+    preimageFamilyEquiv φ = Equiv.setCongr (preimageSetEquiv φ) := rfl
 
 theorem preimageFamilyEquiv_mem_openCovers' (φ : X ≃ₜ Y) (S : Set (Set Y)) :
     preimageFamilyEquiv φ S ∈ {A : Set (Set X) | ⋃₀ A = univ ∧ ∀ s ∈ A, IsOpen s} ↔

@@ -23,14 +23,14 @@ instance instDoorSpaceOfAlmostDiscreteSpace {X : Type u}
       refine isOpen_iff_forall_mem_open.mpr (fun x xs ↦ ?_)
       refine ⟨{x}, singleton_subset_iff.mpr xs, ?_, mem_singleton_of_eq rfl⟩
       apply (hp x).mp
-      contrapose! ps
+      contrapose ps
       rw [ps] at xs
       exact (mem_compl_iff s p).mp xs
     · left
       refine isOpen_iff_forall_mem_open.mpr (fun x xs ↦ ?_)
       refine ⟨{x}, singleton_subset_iff.mpr xs, ?_, mem_singleton_of_eq rfl⟩
       apply (hp x).mp
-      contrapose! ps
+      contrapose ps
       rw [ps] at xs
       exact xs
 

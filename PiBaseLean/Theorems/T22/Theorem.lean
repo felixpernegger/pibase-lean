@@ -26,7 +26,7 @@ instance instHasCountableKNetworkOfAnticompactSpaceOfCountable {X : Type u}
     simp only [iUnion_subset_iff, singleton_subset_iff]
     have : ((fun i ↦ ({f.symm i} : Set X)) ⁻¹' {{x} | x ∈ k}).Finite := by
       simp only [preimage_ofPred_eq, singleton_eq_singleton_iff, exists_eq_right]
-      convert Finite.preimage (s := k) (f := f.symm) ?_ ?_
+      convert Finite.preimage (s := k) (f := f.symm) ?_ ?_ using 1
       · ext
         simp
       · apply Injective.injOn
