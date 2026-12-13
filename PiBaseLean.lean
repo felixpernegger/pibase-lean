@@ -947,6 +947,7 @@ import PiBaseLean.Theorems.T592.Theorem
 import PiBaseLean.Theorems.T594.Theorem
 import PiBaseLean.Theorems.T597.Theorem
 import PiBaseLean.Theorems.T60.Theorem
+import PiBaseLean.Theorems.T604.Theorem
 import PiBaseLean.Theorems.T61.Theorem
 import PiBaseLean.Theorems.T610.Theorem
 import PiBaseLean.Theorems.T620.Theorem
