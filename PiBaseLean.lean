@@ -810,6 +810,7 @@ import PiBaseLean.Theorems.T212.Theorem
 import PiBaseLean.Theorems.T218.Theorem
 import PiBaseLean.Theorems.T22.Theorem
 import PiBaseLean.Theorems.T221.Theorem
+import PiBaseLean.Theorems.T226.Theorem
 import PiBaseLean.Theorems.T234.Theorem
 import PiBaseLean.Theorems.T238.Theorem
 import PiBaseLean.Theorems.T241.Theorem
