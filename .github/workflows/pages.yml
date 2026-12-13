@@ -101,6 +101,19 @@ jobs:
             docbuild/.lake/build/doc/Lake
             docbuild/.lake/build/doc/Lean
             docbuild/.lake/build/doc/Std
+      - name: Give the documentation build memory headroom
+        # On the ubuntu-26.04 runner image, doc-gen4's final `srcUri.github`
+        # jobs fail to spawn `git` with "resource exhausted (error code: 12)"
+        # even though most of the RAM is free: the large Lake process cannot
+        # fork under the default overcommit heuristic. Allowing overcommit and
+        # adding swap fixes it (tested on 2026-12-13; ubuntu-24.04 was unaffected).
+        run: |
+          sudo sysctl -w vm.overcommit_memory=1
+          sudo fallocate -l 8G /docs-swapfile
+          sudo chmod 600 /docs-swapfile
+          sudo mkswap /docs-swapfile
+          sudo swapon /docs-swapfile
+          free -h
       - name: Build the API documentation
         # A throwaway `docbuild` package that depends on this project and on
         # doc-gen4, sharing the already-built packages in `.lake/packages`.
