@@ -22,7 +22,7 @@ instance instT1SpaceOfHasGδSingletons {X : Type u}
     <| notMem_singleton_iff.mpr xy.symm
   refine ⟨interior s, isOpen_interior, ?_, ?_⟩
   · exact mem_interior_iff_mem_nhds.mpr sx
-  · contrapose! sy
+  · contrapose sy
     exact interior_subset sy
 
 end PiBase

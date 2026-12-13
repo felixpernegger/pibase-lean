@@ -162,7 +162,7 @@ noncomputable local instance : SupSet (Fin 2) where
 
 def KAdditive {k : Cardinal.{u}} (f : Set (Iio k) → Fin 2) : Prop :=
   ∀ (A : Set (Set (Iio k))), (#A < Cardinal.lift.{u + 1, u} k) →
-    (∀ᵉ (i ∈ A) (j ∈ A), i ≠ j → Disjoint i j) →
+    (∀ i ∈ A, ∀ j ∈ A, i ≠ j → Disjoint i j) →
       f (sUnion A) = 1 ↔ ∃! s ∈ A, f s = 1
 
 def IsMeasurable (k : Cardinal.{u}) := ℵ₀ < k ∧ ∃ f : Set (Iio k) → Fin 2, KAdditive f ∧

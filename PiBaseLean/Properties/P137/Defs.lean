@@ -1,6 +1,6 @@
 module
 
-public import Mathlib.Logic.IsEmpty.Defs
+public import Mathlib.Basic.IsEmpty.Defs
 
 @[expose] public section
 

@@ -104,7 +104,7 @@ theorem LocallyCountable.pointCountable {U : ι → Set X} (h : LocallyCountable
 
 /-- A network of a topological space. -/
 def IsNetwork (f : ι → Set X) : Prop :=
-  ∀ᵉ (x : X) (s ∈ 𝓝 x), ∃ i : ι, x ∈ f i ∧ f i ⊆ s
+  ∀ (x : X), ∀ s ∈ 𝓝 x, ∃ i : ι, x ∈ f i ∧ f i ⊆ s
 
 /-- A k-network of a topological space. -/
 def IsKNetwork (f : ι → Set X) : Prop :=

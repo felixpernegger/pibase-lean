@@ -147,9 +147,7 @@ class GeneralizedContinuumHypothesis.{u} where
 
 instance [h : GeneralizedContinuumHypothesis.{u}] : GeneralizedContinuumHypothesis.{u} where
   succ_cardinal_eq_pow {o} oh := by
-    apply Cardinal.lift_injective.{u}
-    simp [-Cardinal.lift_id, -Ordinal.lift_id,
-      h.succ_cardinal_eq_pow (o := Ordinal.lift.{u} o) (by simp)]
+    exact h.succ_cardinal_eq_pow oh
 
 instance [h : GeneralizedContinuumHypothesis.{0}] : ContinuumHypothesis where
   continuum_eq_aleph_one' := by
@@ -162,7 +160,7 @@ section MartinAxiom
 /-
 Martin's axiom for a cardinal. See https://en.wikipedia.org/wiki/Martin%27s_axiom. We choose a topological definition. -/
 def MartinsAxiomFor (k : Cardinal.{u}) : Prop :=
-  ∀ᵉ (X : Type u) (_ : TopologicalSpace X) (s : Set (Set X)),
+  ∀ (X : Type u) (_ : TopologicalSpace X) (s : Set (Set X)),
     Nonempty X → T2Space X → CompactSpace X → CountableChainCondition X →
       (∀ a ∈ s, IsNowhereDense a) → Set.sUnion s = Set.univ → k < #s
 

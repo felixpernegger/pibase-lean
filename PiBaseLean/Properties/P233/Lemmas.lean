@@ -42,7 +42,7 @@ lemma HasOpenPathComponents.pathComponent_nbhd [HasOpenPathComponents X] (x : X)
 theorem _root_.pathComponent_disjoint {x y : X} (h : pathComponent x ≠ pathComponent y) :
     Disjoint (pathComponent x) (pathComponent y) := by
   apply Set.disjoint_left.2 (fun z hz ↦ ?_)
-  contrapose! h
+  contrapose h
   exact (pathComponent_eq_iff_joined x y).mpr <| hz.trans h.symm
 
 /-- In a space with open path components, every path component is clopen. -/
@@ -52,7 +52,7 @@ theorem HasOpenPathComponents.pathComponent_isClopen [h : HasOpenPathComponents 
   apply isOpen_compl_iff.mp <| isOpen_iff_mem_nhds.mpr (fun y hy ↦ ?_)
   apply Filter.sets_of_superset (𝓝 y) <| h.pathComponent_nbhd y
   apply (pathComponent_disjoint ?_).subset_compl_right
-  contrapose! hy
+  contrapose hy
   simp [← hy]
 
 variable (X)

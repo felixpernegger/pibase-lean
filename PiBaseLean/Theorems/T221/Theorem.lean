@@ -23,7 +23,7 @@ instance instT1SpaceOfCountableSetsDiscrete {X : Type u}
     <| to_countable {x, y}) x (mem_insert x {y})
   refine ⟨U, hU, ?_, ?_⟩
   · exact mem_of_subset_of_mem inter_subset_left <| hx.symm ▸ mem_singleton_of_eq <| .refl x
-  contrapose! xy
+  contrapose xy
   suffices y ∈ ({x} : Set X) by simp_all
   rw [← hx]
   simpa

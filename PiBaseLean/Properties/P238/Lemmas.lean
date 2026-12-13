@@ -21,7 +21,7 @@ theorem WellDefined.hasRealTVSTopology : WellDefined HasRealTVSTopology :=
     let e : Y ≃ X := φ.symm.toEquiv
     let aY : AddCommMonoid Y := e.addCommMonoid
     let : AddCommMonoid Y := aY
-    let mY : Module ℝ Y := e.module ℝ
+    let mY : Module ℝ Y := e.addEquiv.module ℝ
     refine ⟨aY, mY, ?_, ?_⟩
     · -- scalar multiplication continuity by conjugation with φ / φ.symm
       -- Y smul is φ (r • φ.symm y) by Equiv.smul / module transport

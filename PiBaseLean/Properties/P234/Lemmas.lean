@@ -31,7 +31,7 @@ theorem HasOpenConnectedComponents.connectedComponent_isClopen
   apply isOpen_compl_iff.mp <| isOpen_iff_mem_nhds.mpr (fun y hy ↦ ?_)
   apply Filter.sets_of_superset (𝓝 y) <| h.connectedComponent_nbhd y
   apply (connectedComponent_disjoint ?_).subset_compl_right
-  contrapose! hy
+  contrapose hy
   simp [← hy, mem_connectedComponent]
 
 variable (X)

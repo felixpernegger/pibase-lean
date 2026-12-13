@@ -18,7 +18,7 @@ instance instα15SpaceOfα1Space {X : Type u}
     intro x S S_inj S_disj hS
     obtain ⟨T, Ti, Tx, rT, hT⟩ := h.subset_converge S_inj hS
     refine ⟨T, Ti, Tx, rT, ?_⟩
-    convert Set.infinite_univ
+    convert Set.infinite_univ using 1
     · ext n
       simp [hT n]
     · infer_instance

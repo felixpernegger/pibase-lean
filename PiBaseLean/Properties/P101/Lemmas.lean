@@ -20,7 +20,7 @@ theorem WellDefined.hasClosedRetract : WellDefined HasClosedRetract :=
     refine ⟨((φ.symm : C(Y, X)).comp f).comp (φ : C(X, Y)), ?_, ?_⟩
     · ext x
       simpa using DFunLike.congr_fun ff (φ x)
-    · simp only [ContinuousMap.comp_assoc, ContinuousMap.coe_comp, ContinuousMap.coe_coe,
+    · simp only [ContinuousMap.comp_assoc, ContinuousMap.coe_comp, ContinuousMap.coe_ofClass,
         range_comp, EquivLike.range_eq_univ, image_univ, ← rf]
       exact (φ.toEquiv.image_symm_eq_preimage s).symm
 
