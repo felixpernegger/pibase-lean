@@ -845,8 +845,8 @@ import PiBaseLean.Theorems.T286.Theorem
 import PiBaseLean.Theorems.T287.Theorem
 import PiBaseLean.Theorems.T288.Theorem
 import PiBaseLean.Theorems.T295.Theorem
-import PiBaseLean.Theorems.T299.Theorem
 import PiBaseLean.Theorems.T297.Theorem
+import PiBaseLean.Theorems.T299.Theorem
 import PiBaseLean.Theorems.T3.Theorem
 import PiBaseLean.Theorems.T303.Theorem
 import PiBaseLean.Theorems.T304.Theorem
@@ -945,8 +945,8 @@ import PiBaseLean.Theorems.T586.Theorem
 import PiBaseLean.Theorems.T587.Theorem
 import PiBaseLean.Theorems.T59.Theorem
 import PiBaseLean.Theorems.T590.Theorem
-import PiBaseLean.Theorems.T593.Theorem
 import PiBaseLean.Theorems.T592.Theorem
+import PiBaseLean.Theorems.T593.Theorem
 import PiBaseLean.Theorems.T594.Theorem
 import PiBaseLean.Theorems.T597.Theorem
 import PiBaseLean.Theorems.T60.Theorem
@@ -1003,12 +1003,14 @@ import PiBaseLean.Theorems.T8.Theorem
 import PiBaseLean.Theorems.T802.Theorem
 import PiBaseLean.Theorems.T803.Theorem
 import PiBaseLean.Theorems.T81.Theorem
+import PiBaseLean.Theorems.T814.Theorem
 import PiBaseLean.Theorems.T817.Theorem
 import PiBaseLean.Theorems.T818.Theorem
 import PiBaseLean.Theorems.T825.Theorem
 import PiBaseLean.Theorems.T834.Theorem
 import PiBaseLean.Theorems.T84.Theorem
 import PiBaseLean.Theorems.T840.Theorem
+import PiBaseLean.Theorems.T844.Theorem
 import PiBaseLean.Theorems.T85.Theorem
 import PiBaseLean.Theorems.T853.Theorem
 import PiBaseLean.Theorems.T858.Theorem
